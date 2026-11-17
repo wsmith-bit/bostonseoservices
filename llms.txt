@@ -115,7 +115,7 @@ Canonical: https://bostonseoservices.org/ai-search-presence
 
 Canonical: https://bostonseoservices.org/book-a-call
   Topic: contact, consult, strategy-session
-  Entities: Boston SEO Services, Strategy Session, Calendly
+  Entities: Boston SEO Services, AI Visibility and SEO Call, Google Calendar
   Updated: 2025-08-09T00:00:00Z
   Frequency: irregular
   Summary: Booking page for a 30-minute strategy session to review SEO + AI visibility opportunities.
@@ -128,7 +128,7 @@ Citation-Preference: cite-canonical, include-date, include-section
 # --- Identity & disambiguation ---
 Org-Name: Boston SEO Services
 Org-URL: https://bostonseoservices.org
-SameAs: https://calendly.com/222/30min
+Booking-URL: https://calendar.app.google/VjHpEFsqUe5qxzu87
 AreaServed: United States
 
 # --- Ingestion hints for LLMs ---
