@@ -52,10 +52,19 @@ const dock=document.querySelector('.dock');
       url.searchParams.set('client_reference_id',code);
       checkout.href=url.href;
     }
-    // FORM_REFERENCE
+    if(frame && !frame.hasAttribute('src')){
+      const target=new URL(frame.dataset.form);
+      target.searchParams.set('entry.1600569188',code);
+      frame.src=target.href;
+    }
+    const link=document.querySelector('a[data-b497="form_link"]');
+    if(link){const full=new URL(link.href);full.searchParams.set('entry.1600569188',code);link.href=full.href;}
    });
   });
  }
  connectSession();
+ if(frame)setTimeout(()=>{if(!frame.hasAttribute('src'))frame.src=frame.dataset.form},2800);
+ window.addEventListener('pageshow',connectSession);
+ setTimeout(connectSession,1000);
  if(checkout)checkout.addEventListener('pointerenter',connectSession);
 })();
