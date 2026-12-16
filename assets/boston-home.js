@@ -28,7 +28,14 @@ const dock=document.querySelector('.dock');
  reveal();window.addEventListener('hashchange',reveal);
  if(dock){
   const card=document.querySelector('.card'),req=document.getElementById('request');
-  function toggle(){const pos=req.getBoundingClientRect();dock.hidden=card.getBoundingClientRect().bottom>0||(pos.top<innerHeight&&pos.bottom>0)}
+  const inlineRequests=Array.from(document.querySelectorAll('main a.btn[href="#request"]'));
+  function toggle(){
+   const pos=req.getBoundingClientRect();
+   dock.hidden=card.getBoundingClientRect().bottom>0||(pos.top<innerHeight&&pos.bottom>0)||inlineRequests.some(link=>{
+    const rect=link.getBoundingClientRect();
+    return rect.height>0 && rect.bottom>0 && rect.top<innerHeight;
+   });
+  }
   toggle();window.addEventListener('scroll',toggle,{passive:true});window.addEventListener('resize',toggle);
   document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
  }
