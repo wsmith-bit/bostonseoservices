@@ -1,0 +1,39 @@
+(() => {
+ const id='G-2GM3YCMY5P';
+ const offer=document.body.classList.contains('b497-page');
+ const layer=window.dataLayer=window.dataLayer||[];
+ function track(){layer.push(arguments)}
+ if(!window.gtag && !document.querySelector('script[src*="googletagmanager.com/gtag/js"]') && !window.google_tag_manager){
+  const tag=document.createElement('script');
+  tag.async=true;
+  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
+  window.gtag=track;
+  track('js',new Date());
+  track('config',id,{send_page_view:true});
+  document.head.append(tag);
+ }
+ const measure=(name,placement)=>(window.gtag||track)('event',name,{send_to:id,offer_id:'two_page_497',placement,transport_type:'beacon'});
+ if(offer)measure('offer_view','landing');
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-b497]');
+  if(!a)return;
+  const slot=a.dataset.b497;
+  if(slot==='reviews'||slot==='form_link'||slot==='approved')return measure('offer_'+slot+'_click',slot);
+  if(slot==='checkout')return (window.gtag||track)('event','begin_checkout',{send_to:id,currency:'USD',value:497,items:[{item_id:'two_page_497',item_name:'SEO and AI visibility review with edits',price:497,quantity:1}],transport_type:'beacon'});
+  measure(['email','calendar','phone','request'].includes(slot)?'offer_'+slot+'_click':'offer_click',slot);
+ });
+const dock=document.querySelector('.dock');
+ const approved=document.getElementById('approved');
+ const reveal=()=>{if(approved&&location.hash==='#approved'){approved.open=true;approved.scrollIntoView({block:'center'});}};
+ reveal();window.addEventListener('hashchange',reveal);
+ if(dock){
+  const card=document.querySelector('.card'),req=document.getElementById('request');
+  function toggle(){const pos=req.getBoundingClientRect();dock.hidden=card.getBoundingClientRect().bottom>0||(pos.top<innerHeight&&pos.bottom>0)}
+  toggle();window.addEventListener('scroll',toggle,{passive:true});window.addEventListener('resize',toggle);
+  document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
+ }
+ const frame=document.querySelector('.inquiry iframe');
+ if(frame&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){measure('offer_form_view',offer?'landing':'home');io.disconnect()}},{threshold:0.1});io.observe(frame);
+ }
+})();
