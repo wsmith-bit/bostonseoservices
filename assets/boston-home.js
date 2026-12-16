@@ -1,4 +1,16 @@
 (() => {
+ // Boston booking window, inclusive through Dec 31 (EST).
+ const bonusStart=Date.parse('2026-12-16T00:00:00-05:00');
+ const bonusEnd=Date.parse('2027-01-01T00:00:00-05:00');
+ function showBonus(){
+  const now=Date.now();
+  document.querySelectorAll('.year-bonus').forEach(el=>{el.hidden=now<bonusStart||now>=bonusEnd});
+ }
+ showBonus();
+ window.addEventListener('pageshow',showBonus);
+ document.addEventListener('visibilitychange',showBonus);
+ const left=bonusEnd-Date.now();
+ if(left>0&&left<2147483647)setTimeout(showBonus,left+100);
  const id='G-2GM3YCMY5P';
  const offer=document.body.classList.contains('b497-page');
  const layer=window.dataLayer=window.dataLayer||[];
