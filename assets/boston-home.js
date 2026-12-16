@@ -36,4 +36,26 @@ const dock=document.querySelector('.dock');
  if(frame&&'IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){measure('offer_form_view',offer?'landing':'home');io.disconnect()}},{threshold:0.1});io.observe(frame);
  }
+ 
+ // Use the same GA browser and session identifiers only when analytics is available.
+ const checkout=document.querySelector('a[data-b497="checkout"]');
+ function connectSession(){
+  if(!window.gtag || navigator.globalPrivacyControl===true || navigator.doNotTrack==='1')return;
+  window.gtag('get',id,'client_id',client=>{
+   const cid=/^(\d{1,12})\.(\d{9,11})$/.exec(String(client||''));
+   if(!cid)return;
+   window.gtag('get',id,'session_id',sid=>{
+    if(!/^\d{9,11}$/.test(String(sid)))return;
+    const code=['b497',cid[1],cid[2],sid].join('_');
+    if(checkout){
+      const url=new URL(checkout.href);
+      url.searchParams.set('client_reference_id',code);
+      checkout.href=url.href;
+    }
+    // FORM_REFERENCE
+   });
+  });
+ }
+ connectSession();
+ if(checkout)checkout.addEventListener('pointerenter',connectSession);
 })();
